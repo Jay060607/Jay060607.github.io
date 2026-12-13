@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f9f5ed">
+  <title>拾光相册</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./album.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap topbar">
+      <a class="brand" href="./" aria-label="拾光相册首页">
+        <span class="camera-mark" aria-hidden="true"></span>
+        <span>拾光相册</span>
+      </a>
+      <div class="top-actions">
+        <button class="button quiet" id="manage" type="button" hidden>管理相册</button>
+        <button class="button primary" id="share" type="button"><span class="share-mark" aria-hidden="true">↗</span> 分享相册</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="album-title">
+      <div class="hero-copy">
+        <h1 id="album-title">拾光<span>相册</span></h1>
+        <p>这里的照片，想分享给你看。</p>
+      </div>
+      <div class="prints" aria-hidden="true">
+        <div class="print back"><div></div></div>
+        <div class="print front"><div></div></div>
+      </div>
+    </section>
+    <section class="collection" aria-labelledby="collection-title">
+      <div class="collection-head">
+        <div class="collection-label">
+          <h2 id="collection-title">全部照片</h2>
+          <span class="count" id="photo-count" hidden></span>
+        </div>
+        <button class="button primary" id="upload" type="button" hidden>＋ 上传照片</button>
+        <input id="files" type="file" accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif" multiple hidden>
+      </div>
+      <div id="empty" class="empty">
+        <span class="image-mark" aria-hidden="true"></span>
+        <p id="empty-text" role="status">正在打开相册…</p>
+        <button class="button quiet" id="retry" type="button" hidden>重新加载</button>
+      </div>
+      <ul id="gallery" class="gallery" aria-label="相册照片" hidden></ul>
+    </section>
+  </main>
+
+  <p id="notice" class="notice" role="status" hidden></p>
+  <dialog id="manage-dialog" aria-labelledby="manage-title">
+    <div class="dialog-head">
+      <h2 id="manage-title">管理相册</h2>
+      <button class="button icon" type="button" data-close aria-label="关闭">×</button>
+    </div>
+    <form id="login-form">
+      <label for="password">相册管理密码</label>
+      <input id="password" type="password" autocomplete="current-password" required maxlength="1024">
+      <p class="form-error" id="login-error" role="status"></p>
+      <button class="button primary" id="login" type="submit">登录</button>
+    </form>
+    <div id="owner-panel" hidden>
+      <p>你已登录，可以上传和删除照片。</p>
+      <p class="form-error" id="logout-error" role="status"></p>
+      <button class="button quiet" id="logout" type="button">退出登录</button>
+    </div>
+  </dialog>
+
+  <dialog id="share-dialog" aria-labelledby="share-title">
+    <div class="dialog-head">
+      <h2 id="share-title">分享相册</h2>
+      <button class="button icon" type="button" data-close aria-label="关闭">×</button>
+    </div>
+    <p id="share-description"></p>
+    <div class="share-field" id="share-field" hidden>
+      <label for="share-url">相册链接</label>
+      <input id="share-url" type="url" readonly>
+      <button class="button primary" id="copy" type="button">复制链接</button>
+    </div>
+  </dialog>
+
+  <dialog id="viewer" class="viewer" aria-label="查看照片">
+    <div class="viewer-head">
+      <span id="viewer-count" aria-live="polite"></span>
+      <button class="button icon" type="button" data-close aria-label="关闭照片">×</button>
+    </div>
+    <img id="large-photo" alt="相册照片">
+    <div class="viewer-actions">
+      <button class="button icon" id="prev" type="button" aria-label="上一张">←</button>
+      <button class="button icon" id="next" type="button" aria-label="下一张">→</button>
+    </div>
+  </dialog>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <div class="dialog-head">
+      <h2 id="delete-title">删除这张照片？</h2>
+      <button class="button icon" type="button" data-close aria-label="关闭">×</button>
+    </div>
+    <p>删除后，访客将无法再查看这张照片。</p>
+    <p class="form-error" id="delete-error" role="status"></p>
+    <div class="dialog-actions">
+      <button class="button quiet" type="button" data-close>取消</button>
+      <button class="button primary" id="delete" type="button">删除照片</button>
+    </div>
+  </dialog>
+</body>
+</html>
